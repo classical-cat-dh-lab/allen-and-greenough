@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the 2026 Critical Digital Edition when using its text, apparatus, data or PDF."
+title: "Allen and Greenough’s New Latin Grammar for Schools and Colleges: 2026 Critical Digital Edition"
+type: dataset
+version: "2026"
+authors:
+  - family-names: Fang
+    given-names: Xinjie
+    affiliation: "Classical Cat Digital Humanities Lab"
+license: CC-BY-SA-4.0
+keywords:
+  - Latin grammar
+  - textual criticism
+  - digital humanities
+  - historical linguistics
+abstract: "Xinjie Fang, Founder & Director, Classical Cat Digital Humanities Lab, edited this structured critical edition of the 1903 Ginn grammar. It includes the corrected reading text, reversible apparatus, citation index, retrieval passages and a newly typeset PDF."
