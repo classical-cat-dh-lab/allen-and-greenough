@@ -1,6 +1,6 @@
 ---
 license: cc-by-sa-4.0
-language: [en, la, el]
+language: [en, la, grc]
 pretty_name: "Allen and Greenough's New Latin Grammar (2026 Critical Digital Edition)"
 configs:
   - config_name: frontmatter
@@ -32,7 +32,10 @@ configs:
 
 # Allen and Greenough’s New Latin Grammar for Schools and Colleges
 
-## 2026 Critical Digital Edition
+## 2026 Critical Digital Edition · v2026.1.1
+
+[Zenodo Concept DOI 10.5281/zenodo.25153891](https://doi.org/10.5281/zenodo.25153891) identifies all versions.
+Cite this release as v2026.1.1 and include the passage or section address.
 
 Edited by Xinjie Fang, Founder & Director, Classical Cat Digital Humanities Lab.
 The 1903 Ginn edition provides the text and the system of citation. The companion
@@ -41,13 +44,13 @@ apparatus numbers lead to the corresponding printed readings.
 
 ## Text and apparatus
 
-The primary AST is the corrected `clean_2026` text. The 89 entries in
+The primary AST is the corrected `clean_2026` text. The 163 entries in
 `corrigenda` preserve the diplomatic 1903 readings and the changes required
 to restore them. For each record, reverse the changes in reverse ledger order,
 using the stable node or holder and the path relative to that anchor. A null
 before- or after-value denotes an absent property. Reapplying the forward
 changes reproduces the canonical reading record byte for byte.
-The 50 scholarly notes document retained readings, witness variation and a labeled Ginn supplement. Classical quotations reproduce the 1903 Ginn text faithfully. The editors did not re-collate them against OCT or Teubner editions.
+The 59 scholarly notes document retained readings, witness variation and a labeled Ginn supplement. Classical quotations reproduce the 1903 Ginn text faithfully. The editors did not re-collate them against OCT or Teubner editions.
 
 ## Data dictionary
 
@@ -61,10 +64,10 @@ The 50 scholarly notes document retained readings, witness variation and a label
 | `word_subject_index` | 2,194 | Headwords, subordinate entries and their individually scoped references. |
 | `authors_and_works` | 41 | Author and anonymous groups, dates, abbreviations and subsidiary works. |
 | `parallel_references` | 1,204 | Old and new edition section numbers with the original OLD / NEW column headings. |
-| `corrigenda` | 89 | The printed and critical readings, evidence and reversible, node-anchored changes. |
-| `editorial_notes` | 50 | Scholarly notes and the labeled Ginn supplement. |
+| `corrigenda` | 163 | The printed and critical readings, evidence and reversible, node-anchored changes. |
+| `editorial_notes` | 59 | Scholarly notes and the labeled Ginn supplement. |
 | `citation_units` | 14,926 | Addressable units, their printed addresses and their selectors in the reading AST. |
-| `rag_passages` | 8,022 | Self-contained passages for search and grounded quotation, with index anchors. |
+| `rag_passages` | 8,031 | Self-contained passages for search and grounded quotation, with index anchors. |
 
 Each row in `data/` has a closed Draft 2020-12 schema in `schemas/`.
 Register the schema IDs together for offline validation. The shared types
@@ -114,8 +117,48 @@ the row counts for both table formats.
 
 In the word and subject index, append each `subentries[].qualifier_ast` directly to `headword_ast`. Offset 0 retains its printed separator (comma, space, period, colon, or semicolon). Insert zero extra spaces.
 
-## Following a citation
+## Finding the right passage
 
-A printed address may identify several citation units. Index every value in `citation_units.addresses` as a list of matching `unit_id` values and use the record, reading-node and range selectors to distinguish the matches. References expose unit destinations in `target_unit_ids` and direct entry destinations in `target_record_ids`. A null `parent_toc_id` identifies a root contents entry. The folios in the table of contents refer to the 1903 pagination.
+Index the union of each unit’s `addresses` and `preferred_citation`, where
+present. Deduplicate by `unit_id` and use the passage’s `unit_ids` to confirm
+its scope. Display captions, including those for the introduction and glossary,
+may differ from the printed address. Follow `target_unit_ids` first. For
+independent lookup, expand ranges and map 224.I. to `224, COÖRDINATE.` and
+224.II. to `224, SUBORDINATE.`. Follow `target_record_ids` for direct
+entry destinations. Index references can distinguish contextual and direct
+scope. A reference with an unresolved printed anomaly has no asserted target.
 
-`toc.target_ids` lists top-level `record_id` values. The exception is `ag-toc-0254`, *Index to the Meters of Horace* (printed as *Metres*). This heading within a section has no section number of its own, so its destination is a `citation_units.unit_id`.
+A null `parent_toc_id` denotes a root contents entry. The folios belong to
+the 1903 edition. The contents list points to records except for the Index to
+the Metres of Horace, which points to a citation unit within a section.
+
+## Reading and restoring the apparatus
+
+Each change carries a record-relative `path`. Its equivalent anchored path
+starts at the unique AST object with `node_id` equal to `anchor_node_id`.
+For a `holder_node_id`, start at the enclosing record or subentry that
+directly owns the identified AST. Follow `node_path` from that anchor or
+holder, including list indices. Check the expected value before replacing or
+deleting it. Reverse both the order of corrections and the order of changes
+within each correction. Restore derived table headings and index fields in
+the same operation. Each `text_styles` interval specifies an additional
+rendition over the indicated Unicode code points within a single leaf.
+
+A bibliographic citation retains its literal wording. Its `canonical_locus`
+can use a different numbering scheme. `passage_urns` give edition-specific
+retrieval coordinates where verified. `governing_citation_id` identifies
+the antecedent of a shortened citation. The author table counts matched
+bibliographic prefixes in the reading text. A letter writer may differ from
+the named collection. In the verb index, `irreg` is a supplied class for
+eight irregular entries. Consult `entry_ast` for the printed forms.
+
+## Rendering passages
+
+Use CommonMark with raw HTML enabled to display tables, rich notations,
+languages, images and superscripts. Resolve images from the package root.
+Open a figure directly for its original size. Tables have independent
+scroll areas. For applications that disable HTML, use `retrieval_text`
+or the structured tables. A child preview preserves whole reading blocks.
+Consult the child passage for its full text and citations. For reliable
+copying of stacked signs use the structured readings, since PDF readers
+differ in their handling of replacement text.

@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the 2026 Critical Digital Edition when using its text, apparatus, data or PDF."
 title: "Allen and Greenough’s New Latin Grammar for Schools and Colleges: 2026 Critical Digital Edition"
 type: dataset
-version: "2026"
+version: "v2026.1.1"
+doi: "10.5281/zenodo.25153891"
 authors:
   - family-names: Fang
     given-names: Xinjie
